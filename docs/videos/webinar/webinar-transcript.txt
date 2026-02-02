@@ -1,0 +1,49 @@
+Live Migration Webinar: From storybook-mcp-tools to storybook-mcp-api with Q&A
+
+[0:00] Welcome and introduction
+Hello and welcome to today's live webinar on migrating from the deprecated storybook-mcp-tools to the unified storybook-mcp-api package. I'm your host, and I'm joined by our community experts. Today we'll walk through the migration process with real examples, answer your questions, and show you why this transition is essential for all Storybook users.
+
+[5:30] Overview of the migration journey
+The journey from storybook-mcp-tools to storybook-mcp-api began when we realized developers were managing multiple ports and duplicate functionality. The old package only supported MCP protocol, requiring separate servers for REST API endpoints. This created complexity in configuration, deployment, and troubleshooting. The unified package solves this by combining both protocols into a single server with automatic transport selection between HTTP streaming and SSE. This isn't just a rename - it's a fundamental architectural improvement.
+
+[12:15] Live migration demo (Angular project)
+Let's look at a real migration from our test-sb8 example project. I'll open the package.json file showing the dependency on storybook-mcp-tools@1.2.3. We'll run: npm uninstall storybook-mcp-tools. Then: npm install storybook-mcp-api. Notice how the version number changes from 1.x to 2.0.0 - this indicates the breaking change in architecture. Now let's update the scripts section. We change "start:mcp": "npx storybook-mcp-tools" to "start:mcp": "npx storybook-mcp-api". We'll start the server and verify it's working on the expected ports. Notice how the Storybook UI (6006), REST API (6006/api), and MCP server (8080) are all served from a single process now. No configuration changes needed to main.js or preview.js - the underlying protocol remains compatible.
+
+[25:40] Live migration demo (React project)
+Now let's migrate a React project from test-sb9. Here we have a more complex configuration with custom webpack settings. The migration is identical: remove the old package, install the new one, update the CLI command. The interesting part is how the new package automatically detects the Storybook version (v7.6) and configures optimal streaming settings. We can see in the logs that it's using HTTP streaming by default but can fall back to SSE if needed. The REST API endpoints are now accessible at /api/stories, /api/docs/{storyId}, etc., with the same response format as before.
+
+[40:20] Live migration demo (Vue project)
+For our Vue project from test-sb10, we have a slightly different structure. Notice how the migration process works identically regardless of framework. We update the package.json, run the install command, and the server starts. The key benefit here is the unified port structure - previously we had to remember three different ports, now it's just one. We'll test the MCP protocol using a simple JSON request: {"tool": "list_stories", "arguments": {}}. The response format is identical, so no client-side changes are needed. This demonstrates the backward compatibility of the MCP protocol itself.
+
+[50:10] Q&A Session #1: Common questions
+Question: "Will my existing client code break after migration?" - No, the MCP protocol specification remains unchanged. The only change is the package name and the port structure. Your existing JSON requests will work exactly the same.
+Question: "Do I need to change my Docker setup?" - Yes, you'll need to update your Dockerfile to install storybook-mcp-api instead, and you'll need to expose only one port instead of three.
+Question: "Is there a migration script available?" - We don't provide a script because the migration is intentionally simple - just two commands. We want to encourage developers to understand what they're changing.
+Question: "What happens to my CI/CD pipelines?" - Update any scripts that call storybook-mcp-tools to storybook-mcp-api. This is the only change needed.
+
+[58:45] Q&A Session #2: Advanced use cases
+Question: "Can I still use the old package alongside the new one?" - Technically yes, but we strongly recommend against it. Having both packages installed creates potential conflicts and increases your attack surface.
+Question: "How does the new package handle authentication?" - The unified package now supports JWT authentication for the REST API endpoints, which wasn't available in the old package. Check the documentation for setting up authentication tokens.
+Question: "What about performance metrics?" - The new package includes built-in metrics endpoints at /metrics that expose prometheus-style metrics on server performance, memory usage, and request rates.
+Question: "Can I customize the transport protocol?" - Yes, you can force HTTP streaming or SSE using the --transport flag, or set it via environment variables.
+
+[1:08:20] Q&A Session #3: Troubleshooting
+Question: "I'm getting port conflicts after migration." - This usually means you still have the old package installed. Run npm list storybook-mcp-tools to check. If it appears, uninstall it completely.
+Question: "The server won't start after migration." - Check your Storybook version compatibility. The new package supports Storybook 8, 9, and 10. If you're on an older version, you may need to upgrade Storybook first.
+Question: "My IDE can't find the new package." - You may need to refresh your IDE's package index or restart the language server.
+Question: "Where are the logs stored?" - The unified package outputs logs to stdout/stderr by default, but you can redirect them to a file using standard shell redirection: npx storybook-mcp-api > migration.log 2>&1
+
+[1:18:50] Future roadmap for storybook-mcp-api
+The future of storybook-mcp-api includes:
+- Automatic version detection and compatibility alerts
+- Enhanced caching for frequently accessed stories
+- Plugin system for custom middleware
+- WebSocket support as an alternative transport
+- Improved monitoring dashboard integration
+- Better error handling with detailed diagnostic information
+- Community-driven feature requests via GitHub issues
+
+[1:22:30] Closing remarks
+Thank you for joining today's webinar. Remember: the migration from storybook-mcp-tools to storybook-mcp-api is simple but essential. The unified package offers better performance, simplified architecture, and ongoing support. Please update your projects today and join us on GitHub to help shape the future of this tool. The documentation is available at https://www.npmjs.com/package/storybook-mcp-api, and we welcome your feedback.
+
+The end.

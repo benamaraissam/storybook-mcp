@@ -1,0 +1,33 @@
+Quick Start Guide: Migrating from storybook-mcp-tools to storybook-mcp-api
+
+[0:00] Introduction to the migration
+Hello everyone, welcome to this quick start guide on migrating from the deprecated storybook-mcp-tools package to the new unified storybook-mcp-api package. This migration is simple and will give you access to enhanced features and better performance.
+
+[0:45] Why we're moving to storybook-mcp-api
+The old storybook-mcp-tools package provided MCP protocol support for Storybook, but it was limited to just the MCP protocol. The new storybook-mcp-api package combines both the MCP protocol and REST API endpoints into a single unified server. This means better performance, simplified configuration, and fewer ports to manage.
+
+[1:30] The one-line migration command
+To migrate, simply run these two commands in your terminal:
+npm uninstall storybook-mcp-tools
+npm install storybook-mcp-api
+
+That's it! You've successfully migrated to the unified package.
+
+[2:15] Verifying the migration
+After installation, update your command from:
+npx storybook-mcp-tools
+to:
+npx storybook-mcp-api
+
+You'll notice the same functionality but now with both MCP and REST APIs available on a single port. No code changes to your Storybook components are needed.
+
+[3:00] What's new in the unified package
+The unified package adds:
+- REST API endpoints alongside MCP protocol
+- Single server on one port instead of multiple ports
+- Improved SSE and HTTP streaming support
+- Better documentation and error handling
+- Enhanced performance with optimized data transport
+
+[4:00] Where to find help
+For detailed documentation, visit the storybook-mcp-api npm page or GitHub repository. The migration is complete, and you're now using the modern, unified solution for exposing Storybook stories via MCP protocol.

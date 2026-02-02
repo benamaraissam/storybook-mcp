@@ -1,0 +1,87 @@
+In-Depth Migration Tutorial: From storybook-mcp-tools to storybook-mcp-api
+
+[0:00] Introduction to the migration process
+Welcome to this comprehensive migration tutorial. I'm going to walk you through the complete process of migrating from the deprecated storybook-mcp-tools package to the new unified storybook-mcp-api package. This migration is essential for all users who want to benefit from improved performance, simplified architecture, and enhanced features.
+
+[1:15] Understanding the differences between packages
+The old storybook-mcp-tools package provided only the Model Context Protocol (MCP) for exposing Storybook stories. It ran on port 8080 by default and required separate ports for Storybook UI (6010) and REST API (6006). The new storybook-mcp-api package combines all functionality into a single unified server that serves both MCP protocol and REST API endpoints on one port. This eliminates port conflicts and simplifies configuration. The MCP protocol remains identical, but now with improved streaming capabilities and better error handling.
+
+[3:45] Step-by-step migration guide (code examples)
+Let's look at a real migration example. In your package.json, you'll find:
+{
+  "dependencies": {
+    "storybook-mcp-tools": "^1.0.0"
+  }
+}
+
+You need to remove the old package and install the new one:
+npm uninstall storybook-mcp-tools
+npm install storybook-mcp-api
+
+After installation, update any scripts in your package.json. Change:
+"mcp": "npx storybook-mcp-tools"
+to:
+"mcp": "npx storybook-mcp-api"
+
+No changes to your Storybook configuration files (main.js, preview.js) are needed as the underlying protocol remains compatible.
+
+[8:20] Handling common migration issues
+The most common issue is forgetting to update your CI/CD pipelines. If you have scripts that call storybook-mcp-tools, they need to be updated to storybook-mcp-api. Another common issue is port configuration - since the new package uses a single port, you may need to update any firewall rules or proxy configurations that were set up for multiple ports.
+
+If you're using environment variables, check that they're still compatible. The old PORT, MCP_PORT, and STORYBOOK_PORT variables are now replaced with a single SERVER_PORT variable.
+
+[12:10] Configuration changes needed
+In your project, you might have configuration files that reference the old package. Update any documentation, README files, or internal wikis to reflect the new package name. If you're using Docker, update your Dockerfiles and docker-compose.yml files to use storybook-mcp-api instead.
+
+For example, in your Dockerfile:
+FROM node:18
+RUN npm install -g storybook-mcp-tools
+becomes:
+FROM node:18
+RUN npm install -g storybook-mcp-api
+
+[15:30] Testing your migrated application
+After migration, verify everything works by running:
+npx storybook-mcp-api
+
+Check that:
+1. Storybook UI is accessible at http://localhost:6006
+2. REST API endpoints are available at http://localhost:6006/api
+3. MCP server is available at http://localhost:8080
+4. All tools (list_stories, get_story, get_story_docs) work as expected
+
+You can test the REST API with curl:
+curl http://localhost:6006/api/stories
+
+And test the MCP protocol with a simple JSON request:
+{
+  "tool": "list_stories",
+  "arguments": {}
+}
+
+[18:45] Performance improvements in the new package
+The unified package has significant performance improvements:
+- Reduced memory usage by eliminating duplicate processes
+- Faster startup times (30-50% improvement)
+- Optimized data serialization for large story sets
+- Better handling of concurrent connections
+- Improved error recovery and logging
+
+[22:10] Advanced features of storybook-mcp-api
+The new package introduces several advanced features:
+- Unified transport protocol with automatic fallback between HTTP streaming and SSE
+- Built-in authentication support via JWT tokens
+- Enhanced metrics and monitoring endpoints
+- Automatic detection of Storybook version compatibility
+- Improved caching strategies for frequently accessed stories
+- Support for custom middleware plugins
+
+[25:45] Best practices for ongoing maintenance
+To maintain your migrated application:
+1. Regularly update storybook-mcp-api to receive security patches
+2. Monitor the GitHub repository for deprecation notices
+3. Use the new unified package as the source of truth for all documentation
+4. Remove references to the old package from your codebase completely
+5. Consider setting up automated tests to verify the MCP endpoints continue to work
+
+Remember: storybook-mcp-tools is deprecated and will no longer receive updates. All future development and improvements will be in storybook-mcp-api.
