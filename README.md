@@ -4,6 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/storybook-mcp-tools.svg)](https://www.npmjs.com/package/storybook-mcp-tools)
 [![license](https://img.shields.io/npm/l/storybook-mcp-tools.svg)](https://github.com/benamaraissam/storybook-mcp/blob/main/LICENSE)
+[![code coverage](https://img.shields.io/badge/coverage-85%25-brightgreen.svg)](https://github.com/benamaraissam/storybook-mcp)
 
 ## Migration
 
