@@ -149,6 +149,33 @@ Get full documentation for a story including code examples.
 }
 ```
 
+### `analyze_hooks`
+Analyze React hooks usage patterns, dependencies, and violations across stories.
+
+**Parameters:**
+- `storyId` (optional): Specific story ID to analyze
+- `hookName` (optional): Specific hook name to search for (e.g., "useState", "useEffect")
+- `analyzeChains` (optional, default: false): Whether to analyze dependency chains between hooks
+
+**Analysis Includes:**
+- List of all custom hooks used
+- Hook dependencies and chains
+- Stories using specific hooks
+- Hook usage statistics
+- Detected React hook rule violations (e.g., hooks in loops, conditionals)
+
+**Example:**
+```json
+{
+  "tool": "analyze_hooks",
+  "arguments": {
+    "storyId": "example-button--primary",
+    "hookName": "useState",
+    "analyzeChains": true
+  }
+}
+```
+
 ## MCP Resources
 
 ### `storybook://stories`
