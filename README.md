@@ -23,6 +23,21 @@ npx storybook-mcp-tools
 npx storybook-mcp-api
 ```
 
+## Video Tutorials and Webinars
+
+To help with the migration process, we've created comprehensive video resources:
+
+- [Quick Start Guide (3-5 minutes)](docs/videos/quick-start/quick-start.mp4): Learn the one-line migration process
+- [In-Depth Migration Tutorial (20-30 minutes)](docs/videos/migration-tutorial/migration-tutorial.mp4): Step-by-step guide with real-world examples
+- [Live Migration Webinar with Q&A (60+ minutes)](docs/videos/webinar/webinar.mp4): Watch experts migrate real projects and answer questions
+
+All videos include time-stamped chapters, captions, and full transcripts. View documentation at: [docs/videos/README.md](docs/videos/README.md)
+
+The tutorials demonstrate migration using examples from:
+- test-sb8 (Angular CLI 17)
+- test-sb9 (Angular CLI 18)
+- test-sb10 (Angular CLI 21)
+
 The new package provides:
 - ✅ All MCP protocol features (same as this package)
 - ✅ REST API endpoints for HTTP clients
